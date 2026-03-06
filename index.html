@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CIVITAS – SDG Policy Simulator</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>CIVITAS – Policy Decision Simulator</h1>
+
+<div class="year-select">
+    <label>Select Year:</label>
+    <select id="yearSelect">
+        <option value="1">Year 1</option>
+        <option value="2">Year 2</option>
+        <option value="3">Year 3</option>
+        <option value="4">Year 4</option>
+        <option value="5">Year 5</option>
+    </select>
+    <button onclick="startYear()">Start Year</button>
+</div>
+
+<div id="budgetSliders">
+    <h2>Budget Allocation Sliders</h2>
+    <label>Health Budget: <span id="healthValue">50</span>%</label>
+    <input type="range" id="healthSlider" min="0" max="100" value="50">
+    
+    <label>Education Budget: <span id="educationValue">50</span>%</label>
+    <input type="range" id="educationSlider" min="0" max="100" value="50">
+    
+    <label>Infrastructure Budget: <span id="infraValue">50</span>%</label>
+    <input type="range" id="infraSlider" min="0" max="100" value="50">
+</div>
+
+<div id="policySection">
+    <h2>Choose Your Policy</h2>
+    <button onclick="policyDecision('economy')">Boost Economy</button>
+    <button onclick="policyDecision('environment')">Protect Environment</button>
+    <button onclick="policyDecision('health')">Improve Healthcare</button>
+</div>
+
+<div id="citizenMeter">Citizen Satisfaction: 50%</div>
+
+<div class="next">
+    <button onclick="nextYear()">Next Year</button>
+</div>
+
+<h2>SDG Indicator Graph</h2>
+<canvas id="sdgChart"></canvas>
+
+<h2>AI Policy Advisor</h2>
+<div id="aiAdvice">AI suggestions will appear here.</div>
+
+<h2>Reports</h2>
+<button onclick="generateYearReport()">Generate Year Report</button>
+<button onclick="generateFinalReport()">Generate Final 5-Year Report</button>
+<div id="reportOutput"></div>
+
+<script src="script.js"></script>
+<script src="report.js"></script>
+</body>
+</html>
